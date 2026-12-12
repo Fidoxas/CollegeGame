@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEON DROP — Endless Faller</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud">
+      <div class="hud-group">
+        <a href="../../index.html" class="icon-btn back-btn" title="Powrót do menu wersji" aria-label="Powrót do menu wersji">
+          ←
+        </a>
+        <div class="stat">
+          <span class="stat-label">WYNIK</span>
+          <span id="scoreValue" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">GŁĘBOKOŚĆ</span>
+          <span id="depthValue" class="stat-value">0 m</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">REKORD</span>
+          <span id="bestValue" class="stat-value accent">0</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="muteBtn" class="icon-btn" type="button" title="Dźwięk (M)" aria-label="Przełącz dźwięk">
+          🔊
+        </button>
+        <button id="pauseBtn" class="icon-btn" type="button" title="Pauza (P / Esc)" aria-label="Pauza">
+          ⏸
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="gameCanvas" width="460" height="700" aria-label="Plansza gry Neon Drop"></canvas>
+
+      <!-- Active power-up badges -->
+      <div class="status-pills" aria-live="polite">
+        <div id="shieldBadge" class="pill pill-shield hidden">🛡 TARCZA</div>
+        <div id="slowBadge" class="pill pill-slow hidden">⏱ SLOW-MO <span id="slowTimer">0.0s</span></div>
+        <div id="comboBadge" class="pill pill-combo hidden">🔥 COMBO x<span id="comboCount">2</span></div>
+      </div>
+
+      <!-- Start Overlay -->
+      <section id="startOverlay" class="overlay">
+        <div class="panel">
+          <div class="badge">ENDLESS FALLER</div>
+          <h1 class="title">NEON <span>DROP</span></h1>
+          <p class="subtitle">
+            Spadaj przez przerwy w platformach i nie daj się zmiażdżyć przez kolce u góry!
+          </p>
+
+          <div class="legend">
+            <div class="legend-item">
+              <span class="swatch swatch-normal"></span>
+              <span>Zwykła platforma</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch swatch-crumble"></span>
+              <span>Krucha — pęka po chwili</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch swatch-conveyor"></span>
+              <span>Taśma — przesuwa na bok</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch swatch-spike"></span>
+              <span>Kolce — unikaj!</span>
+            </div>
+          </div>
+
+          <div class="controls-hint">
+            <span><kbd>←</kbd> <kbd>→</kbd> lub <kbd>A</kbd> <kbd>D</kbd> — ruch</span>
+            <span><kbd>P</kbd> — pauza · <kbd>M</kbd> — dźwięk</span>
+          </div>
+
+          <button id="startBtn" class="primary-btn" type="button">GRAJ</button>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section id="pauseOverlay" class="overlay hidden">
+        <div class="panel panel-compact">
+          <h2 class="overlay-title">PAUZA</h2>
+          <p class="subtitle">Złap oddech i spadaj dalej.</p>
+          <div class="btn-row">
+            <button id="resumeBtn" class="primary-btn" type="button">WZNÓW</button>
+            <button id="restartPauseBtn" class="secondary-btn" type="button">OD NOWA</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section id="gameOverOverlay" class="overlay hidden">
+        <div class="panel">
+          <div id="newRecordBadge" class="badge badge-gold hidden">NOWY REKORD!</div>
+          <h2 class="overlay-title danger">KONIEC GRY</h2>
+          <p id="deathReason" class="subtitle">Zmiażdżony przez kolce na suficie.</p>
+
+          <div class="summary-grid">
+            <div class="summary-card">
+              <span class="stat-label">WYNIK</span>
+              <strong id="finalScore">0</strong>
+            </div>
+            <div class="summary-card">
+              <span class="stat-label">GŁĘBOKOŚĆ</span>
+              <strong id="finalDepth">0 m</strong>
+            </div>
+            <div class="summary-card">
+              <span class="stat-label">REKORD</span>
+              <strong id="finalBest">0</strong>
+            </div>
+          </div>
+
+          <button id="restartBtn" class="primary-btn" type="button">ZAGRAJ PONOWNIE</button>
+          <p class="tiny-hint">Naciśnij <kbd>Spacja</kbd> lub <kbd>Enter</kbd>, aby zacząć od razu</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="touch-controls" aria-label="Sterowanie dotykowe">
+      <button id="leftTouchBtn" class="touch-btn" type="button" aria-label="W lewo">◀</button>
+      <button id="rightTouchBtn" class="touch-btn" type="button" aria-label="W prawo">▶</button>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

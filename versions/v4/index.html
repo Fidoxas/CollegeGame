@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON VERSUS — Etap 4 (2P Split-Screen 1v1)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="top-left">
+        <a href="../../index.html" class="icon-btn" title="Powrót do menu wersji">←</a>
+        <div>
+          <div class="brand">NEON <span>VERSUS</span></div>
+          <div class="seed-tag">SEED: <strong id="seedDisplay">#0000</strong> · Identyczna mapa 1v1</div>
+        </div>
+      </div>
+
+      <div class="scoreboard">
+        <span class="p1-score">P1: <strong id="p1Wins">0</strong></span>
+        <span class="vs-sep">VS</span>
+        <span class="p2-score">P2: <strong id="p2Wins">0</strong></span>
+      </div>
+
+      <div class="top-right">
+        <button id="muteBtn" class="icon-btn" type="button" title="Dźwięk (M)">🔊</button>
+      </div>
+    </header>
+
+    <main class="arena-wrap">
+      <div class="split-grid">
+        <!-- Player 1 -->
+        <section class="player-pane p1-pane">
+          <div class="pane-hud">
+            <span class="p-tag p1">P1 (A/D · SPACJA)</span>
+            <span id="p1Score" class="p-stat">0 pkt</span>
+            <span id="p1Depth" class="p-stat muted">0 m</span>
+            <span id="p1Tier" class="tier-badge">ATAK: 0/3</span>
+          </div>
+          <canvas id="canvasP1" width="420" height="640"></canvas>
+        </section>
+
+        <!-- Player 2 -->
+        <section class="player-pane p2-pane">
+          <div class="pane-hud">
+            <span class="p-tag p2">P2 (←/→ · ENTER)</span>
+            <span id="p2Score" class="p-stat">0 pkt</span>
+            <span id="p2Depth" class="p-stat muted">0 m</span>
+            <span id="p2Tier" class="tier-badge">ATAK: 0/3</span>
+          </div>
+          <canvas id="canvasP2" width="420" height="640"></canvas>
+        </section>
+      </div>
+
+      <!-- Start Overlay -->
+      <section id="startOverlay" class="overlay">
+        <div class="panel">
+          <div class="badge">ETAP 4 · SPLIT-SCREEN 1v1</div>
+          <h1 class="title">NEON <span>VERSUS</span></h1>
+          <p class="subtitle">
+            Dwie niezależne instancje silnika z tym samym deterministycznym seedem mapy. Użycie Fazy daje krótkie przenikanie i <strong>wysyła piłę sabotażową</strong> na planszę rywala!
+          </p>
+
+          <div class="duel-controls">
+            <div class="ctrl-box p1-box">
+              <strong>GRACZ 1</strong>
+              <span><kbd>A</kbd> <kbd>D</kbd> — ruch</span>
+              <span><kbd>Spacja</kbd> — Faza + Sabotaż</span>
+            </div>
+            <div class="ctrl-box p2-box">
+              <strong>GRACZ 2</strong>
+              <span><kbd>←</kbd> <kbd>→</kbd> — ruch</span>
+              <span><kbd>Enter</kbd> — Faza + Sabotaż</span>
+            </div>
+          </div>
+
+          <button id="startBtn" class="primary-btn" type="button">ROZPOCZNIJ POJEDYNEK</button>
+        </div>
+      </section>
+
+      <!-- Round Over Overlay -->
+      <section id="resultOverlay" class="overlay hidden">
+        <div class="panel">
+          <div id="winnerBadge" class="badge">ZWYCIĘZCA RUNDY</div>
+          <h2 id="winnerTitle" class="title">GRACZ 1 WYGRYWA!</h2>
+          <p id="winnerSub" class="subtitle">Głębokość: 0 m vs 0 m</p>
+          <button id="rematchBtn" class="primary-btn" type="button">NASTĘPNA RUNDA [R]</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEON ABYSS — Etap 3 (Biomy & Boss FSM)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud">
+      <div class="hud-top">
+        <div class="hud-group">
+          <a href="../../index.html" class="icon-btn back-btn" title="Powrót do menu wersji" aria-label="Powrót do menu wersji">
+            ←
+          </a>
+          <div class="stat">
+            <span class="stat-label">WYNIK</span>
+            <span id="scoreValue" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">GŁĘBOKOŚĆ</span>
+            <span id="depthValue" class="stat-value">0 m</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">STREFA</span>
+            <span id="biomeValue" class="stat-value biome">CYBER-SZYB</span>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="muteBtn" class="icon-btn" type="button" title="Dźwięk (M)" aria-label="Przełącz dźwięk">🔊</button>
+          <button id="pauseBtn" class="icon-btn" type="button" title="Pauza (P / Esc)" aria-label="Pauza">⏸</button>
+        </div>
+      </div>
+
+      <div class="bars-row">
+        <div class="bar-box">
+          <div class="bar-head">
+            <span id="levelLabel">LVL 1 · XP</span>
+            <span id="xpText">0 / 220</span>
+          </div>
+          <div class="bar-track">
+            <div id="xpBarFill" class="bar-fill bar-xp" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="bar-box">
+          <div class="bar-head">
+            <span>FAZA [SPACJA]</span>
+            <span id="specialText">GOTOWE</span>
+          </div>
+          <div class="bar-track">
+            <div id="specialBarFill" class="bar-fill bar-special" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="gameCanvas" width="460" height="700" aria-label="Plansza gry Neon Abyss Etap 3"></canvas>
+
+      <!-- Floating Boss HP Bar (overlay inside stage so HUD never resizes!) -->
+      <div id="bossBarWrap" class="boss-bar-wrap hidden">
+        <div class="bar-head">
+          <span id="bossName">⚠ STRAŻNIK STREFY</span>
+          <span id="bossHpText">100%</span>
+        </div>
+        <div class="bar-track">
+          <div id="bossBarFill" class="bar-fill bar-boss" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <div id="statusPills" class="status-pills" aria-live="polite"></div>
+
+      <!-- Start Overlay -->
+      <section id="startOverlay" class="overlay">
+        <div class="panel">
+          <div class="badge">ETAP 3 · BIOMY & BOSS FSM</div>
+          <h1 class="title">NEON <span>ABYSS</span></h1>
+          <p class="subtitle">
+            Przemierzaj zmienne strefy głębokości z własną fizyką (grawitacja, wiatr) i pokonuj Strażników Strefy opartych na maszynie stanów (FSM).
+          </p>
+
+          <div class="controls-grid">
+            <div><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd><span>Ruch</span></div>
+            <div><kbd>Spacja</kbd><span>Stan Specjalny (Faza)</span></div>
+            <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>Wybór ulepszenia</span></div>
+            <div><kbd>P</kbd> / <kbd>M</kbd><span>Pauza / Dźwięk</span></div>
+          </div>
+
+          <button id="startBtn" class="primary-btn" type="button">ROZPOCZNIJ EKSPEDYCJĘ</button>
+        </div>
+      </section>
+
+      <!-- Level Up Overlay -->
+      <section id="upgradeOverlay" class="overlay hidden">
+        <div class="panel panel-wide">
+          <div class="badge badge-gold">AWANS! POZIOM <span id="upgradeLevelNum">2</span></div>
+          <h2 class="overlay-title">WYBIERZ ULEPSZENIE</h2>
+          <p class="subtitle">Wybierz 1 z 3 kart (kliknij lub naciśnij <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>)</p>
+          <div id="upgradeCards" class="upgrade-cards"></div>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section id="pauseOverlay" class="overlay hidden">
+        <div class="panel panel-compact">
+          <h2 class="overlay-title">PAUZA</h2>
+          <p class="subtitle">Ekspedycja wstrzymana.</p>
+          <div class="btn-row">
+            <button id="resumeBtn" class="primary-btn" type="button">WZNÓW</button>
+            <button id="restartPauseBtn" class="secondary-btn" type="button">OD NOWA</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section id="gameOverOverlay" class="overlay hidden">
+        <div class="panel">
+          <div id="newRecordBadge" class="badge badge-gold hidden">NOWY REKORD!</div>
+          <h2 class="overlay-title danger">KONIEC BIEGU</h2>
+          <p id="deathReason" class="subtitle">Zmiażdżony przez kolce na suficie.</p>
+
+          <div class="summary-grid">
+            <div class="summary-card">
+              <span class="stat-label">WYNIK</span>
+              <strong id="finalScore">0</strong>
+            </div>
+            <div class="summary-card">
+              <span class="stat-label">GŁĘBOKOŚĆ</span>
+              <strong id="finalDepth">0 m</strong>
+            </div>
+            <div class="summary-card">
+              <span class="stat-label">BOSSOWIE</span>
+              <strong id="finalBosses">0</strong>
+            </div>
+            <div class="summary-card">
+              <span class="stat-label">REKORD</span>
+              <strong id="finalBest">0</strong>
+            </div>
+          </div>
+
+          <button id="restartBtn" class="primary-btn" type="button">ZAGRAJ PONOWNIE</button>
+          <p class="tiny-hint">Naciśnij <kbd>Enter</kbd>, aby zacząć od razu</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="touch-controls" aria-label="Sterowanie dotykowe">
+      <button id="leftTouchBtn" class="touch-btn" type="button" aria-label="W lewo">◀</button>
+      <button id="specialTouchBtn" class="touch-btn touch-special" type="button" aria-label="Stan Specjalny">⚡ FAZA</button>
+      <button id="rightTouchBtn" class="touch-btn" type="button" aria-label="W prawo">▶</button>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
