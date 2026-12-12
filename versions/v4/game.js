@@ -513,38 +513,61 @@
         ctx.restore();
       }
 
-      // Collectibles
+      // Collectibles (identical icons & glow to v1/v2/v3)
       for (const it of this.items) {
-        const bobY = it.y + Math.sin(it.phase) * 3.5;
+        const bobY = it.y + Math.sin(it.phase) * 4;
         ctx.save();
         ctx.translate(it.x, bobY);
         if (it.type === "gem") {
+          ctx.rotate(Math.sin(it.phase * 0.7) * 0.25);
           ctx.shadowColor = "#ffd166";
-          ctx.shadowBlur = 10;
+          ctx.shadowBlur = 12;
           ctx.fillStyle = "#ffd166";
           ctx.beginPath();
-          ctx.moveTo(0, -9);
-          ctx.lineTo(7, 0);
-          ctx.lineTo(0, 9);
-          ctx.lineTo(-7, 0);
+          ctx.moveTo(0, -10);
+          ctx.lineTo(8, 0);
+          ctx.lineTo(0, 10);
+          ctx.lineTo(-8, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#fff8dc";
+          ctx.beginPath();
+          ctx.moveTo(0, -5);
+          ctx.lineTo(3.5, 0);
+          ctx.lineTo(0, 5);
+          ctx.lineTo(-3.5, 0);
           ctx.closePath();
           ctx.fill();
         } else if (it.type === "shield") {
+          ctx.shadowColor = "#34d399";
+          ctx.shadowBlur = 14;
           ctx.strokeStyle = "#34d399";
           ctx.lineWidth = 2.5;
           ctx.fillStyle = "rgba(52, 211, 153, 0.25)";
           ctx.beginPath();
-          ctx.arc(0, 0, 10, 0, Math.PI * 2);
+          ctx.arc(0, 0, 11, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
+          ctx.fillStyle = "#d1fae5";
+          ctx.font = "bold 12px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("S", 0, 1);
         } else if (it.type === "slow") {
+          ctx.shadowColor = "#38e8ff";
+          ctx.shadowBlur = 14;
           ctx.strokeStyle = "#38e8ff";
           ctx.lineWidth = 2.5;
-          ctx.fillStyle = "rgba(56, 232, 255, 0.25)";
+          ctx.fillStyle = "rgba(56, 232, 255, 0.22)";
           ctx.beginPath();
-          ctx.arc(0, 0, 10, 0, Math.PI * 2);
+          ctx.arc(0, 0, 11, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
+          ctx.fillStyle = "#e0faff";
+          ctx.font = "bold 11px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("⏱", 0, 1);
         }
         ctx.restore();
       }
